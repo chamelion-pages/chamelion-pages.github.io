@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="Chamelion">
+  <meta name="keywords" content="Change detection, long-term map management">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chamelion</title>
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-PYVRSFMDRL');
+  </script>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+<body>
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">Chamelion🦎</h1>
+          <h1 class="title is-2 publication-title">Reliable Change Detection for Long-Term LiDAR Mapping in Transient Environments</h1>
+          <h1 class="title is-4" style="color: #5c5c5c;">Anonymous Submission for IEEE RAL</h1>
+          <div class="is-size-5 publication-authors">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop has-text-centered">
+
+    <video autoplay muted loop playsinline preload="none" controls loading="lazy" style="width: 100%; height: auto; margin-bottom: 1rem;">
+      <source src="./static/videos/chamelion_main_page.mp4" type="video/mp4">
+    </video>
+
+  </div>
+</section>
+
+<section class="section is-small" id="overview">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      
+      <div class="column is-four-fifths has-text-justified is-hidden-mobile">
+        <h2 class="subtitle ">
+          <strong>Chamelion</strong> is a novel approach for online change detection and long-term 3D map management, leveraging a dual-head network and composition-based augmentation for robust generalization across sensors and environments.
+        </h2>
+      </div>
+
+      <div class="column is-four-fifths is-hidden-tablet has-text-justified-mobile">
+        <p>
+          <strong>Chamelion</strong> is a novel approach for online change detection and long-term 3D map management, leveraging a dual-head network and composition-based augmentation for robust generalization across sensors and environments.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop has-text-centered">
+
+    <figure>
+      <img src="./static/images/chamelion_overview.png" alt="Overview" style="width: 100%; height: auto;">
+    </figure>
+
+  </div>
+</section>
+
+
+<section class="section is-small" id="data-augmentation">
+  <div class="container is-max-desktop">
+    <h2 class="title is-1 has-text-centered is-size-4-mobile">Composition-based Data Augmentation for Single-Session Pseudo-Label Generation</h2>
+    <div class="content has-text-justified">
+      <p>
+        Training change detection requires multi-session data, which is costly and impractical to
+        collect. To address this, we propose a single-session augmentation method that synthetically
+        generates change pseudo-labels using only a single traversal of the environment.
+      </p>
+    </div>
+
+    <video autoplay muted loop playsinline preload="none" controls loading="lazy" height="100%">
+      <source src="./static/videos/pseudo_generation.mp4" type="video/mp4">
+    </video>
+    
+</section>
+
+<section class="section is-small" id="dual-head">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+
+        <h2 class="title is-1 has-text-centered is-size-4-mobile">Dual-head Structure for Change Classification and Cross-visibility Confidence Estimation</h2>
+        <div class="content">
+          <p>
+            We introduce a dual-head structure designed to jointly handle change classification and cross-visibility confidence estimation.
+          </p>
+        </div>
+
+        <div class="content">
+          <figure style="flex: 2; text-align: center;">
+            <img src="./static/images/cross_visibility.png" 
+            alt="xvisibility" 
+            style="width: 100%; height: auto;">
+          </figure>
+          <p>
+            The class head predicts whether each point is a change or static, while the confidence head estimates the probability that the point is visible in both the map and scan.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<section class="section is-small" id="generalization" background-color:black;>
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+
+        <h2 class="title is-1 has-text-centered is-size-4-mobile">Experimental results</h2>
+        <div class="content">
+          <p>
+            We qualitatively evaluated the generalization performance across various environments.
+          </p>
+        </div>
+
+        <div class="content">
+          
+          <video autoplay muted loop playsinline preload="none" controls loading="lazy" height="100%">
+            <source src="./static/videos/1_ral_cham.mp4" type="video/mp4">
+          </video>
+        
+          <video autoplay muted loop playsinline preload="none" controls loading="lazy" height="100%">
+            <source src="./static/videos/2_ral_cham.mp4" type="video/mp4">
+          </video>
+
+          <video autoplay muted loop playsinline preload="none" controls loading="lazy" height="100%">
+            <source src="./static/videos/3_ral_cham.mp4" type="video/mp4">
+          </video>
+          
+          <video autoplay muted loop playsinline preload="none" controls loading="lazy" height="100%">
+            <source src="./static/videos/4_ral_cham.mp4" type="video/mp4">
+          </video>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            Website template modified from <a href="https://nerfies.github.io/">NeRFies</a> and <a
+              href="https://umi-on-legs.github.io/">UMI on Legs</a>.
+          </p>
+          <p>
+            This website is licensed under a <a rel="license"
+              href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+              Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+          <p>
+            This means you are free to borrow and modify the <a
+              href="https://github.com/nerfies/nerfies.github.io">source
+              code</a> of this website as long as
+            you link back to the <a href="https://nerfies.github.io/">NeRFies</a> page in the footer.
+            Please remember to remove the analytics code included in the header of the website which
+            you do not want on your website.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
