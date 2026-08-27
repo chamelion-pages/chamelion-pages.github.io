@@ -1,7 +1,8 @@
 # Chamelion: Reliable Change Detection for Long-Term LiDAR Mapping in Transient Environments
 
-This is the repository that contains github-pages source code for the [anonymous RA-L Chamelion submission website].
-Source code and datasets will be released after acceptance.
+This repository contains the GitHub Pages source for the [Chamelion project website](https://chamelion-pages.github.io/).
+The paper is available from [IEEE](https://doi.org/10.1109/LRA.2026.3665079) and [arXiv](https://arxiv.org/abs/2602.08189).
+Source code and datasets will be released separately.
 
 This page is based on the template from Nerfies.
 
