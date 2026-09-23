@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="description"
-        content="Chamelion">
+        content="Chamelion: LiDAR change detection, pseudo-label generation, and resources for training and inference.">
   <meta name="keywords" content="Change detection, long-term map management">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1f6f50">
@@ -27,18 +27,28 @@
         rel="stylesheet">
 
   <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
   <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./static/css/index.css?v=viridis-map-scan">
+  <script type="importmap">
+    {"imports": {"three": "./static/vendor/three/three.module.js"}}
+  </script>
+  <script type="module" src="./static/js/cloud-demo.js?v=viridis-map-scan"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (location.protocol !== 'file:') return;
+      var notice = document.createElement('p');
+      notice.textContent = 'Open this demo through a local web server, not file://. ';
+      var link = document.createElement('a');
+      link.href = 'http://localhost:8768/#interactive-demo';
+      link.textContent = 'Open local preview';
+      notice.appendChild(link);
+      document.getElementById('demo-start').prepend(notice);
+      document.getElementById('demo-status').textContent = 'Direct file access blocks the 3D viewer. Open http://localhost:8768/ instead.';
+    });
+  </script>
 
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script src="./static/js/bulma-carousel.min.js"></script>
-  <script src="./static/js/bulma-slider.min.js"></script>
-  <script src="./static/js/index.js"></script>
 </head>
 <body>
 
@@ -98,9 +108,8 @@
                   <span>arXiv</span>
                 </a>
               </span>
-              <!-- Code will be released through the project page. -->
               <span class="link-block">
-                <a href="https://chamelion-pages.github.io/"
+                <a href="https://github.com/url-kaist/chamelion"
                    class="external-link button is-normal is-rounded is-dark" target="_blank" rel="noopener noreferrer">
                   <span class="icon">
                       <i class="fab fa-github"></i>
@@ -108,7 +117,17 @@
                   <span>Code</span>
                 </a>
               </span>
+              <span class="link-block">
+                <a href="https://huggingface.co/datasets/se0yeon00/Const_pseudo_dataset"
+                   class="external-link button is-normal is-rounded is-dark" target="_blank" rel="noopener noreferrer">
+                  <span>Dataset</span>
+                </a>
+              </span>
           </div>
+          <nav class="project-nav" aria-label="Project sections">
+            <a href="#interactive-demo">3D demo</a>
+            <a href="#generalization">Paper results</a>
+          </nav>
         </div>
       </div>
     </div>
@@ -259,22 +278,57 @@
 </section>
 
 
-<section class="section is-small" id="code_dataset">
+<section class="section is-small" id="interactive-demo">
   <div class="container is-max-desktop">
     <div class="columns is-centered">
       <div class="column is-four-fifths">
-
-        <h2 class="title is-1 has-text-centered is-size-4-mobile">Code and Datasets</h2>
-        <div class="content">
-          <p>
-            Code and datasets will be released soon. Please stay tuned!
-          </p>
+    <h2 class="title is-1 has-text-centered is-size-4-mobile">Interactive Change Detection</h2>
+    <div class="content">
+      <p>Compare the prior map and current scans from Const-1F. The views share the same camera for inspecting low-dynamic (LD) changes.</p>
+    </div>
+    <div class="cloud-demo">
+      <div class="demo-toolbar">
+        <label for="demo-scene">Dataset</label>
+        <select id="demo-scene">
+          <option value="custom-test">Custom (Const-1F)</option>
+        </select>
+        <div class="demo-views" role="group" aria-label="Saved result view">
+          <button id="demo-prior" type="button" aria-pressed="true">Prior</button>
+          <button id="demo-current" type="button" aria-pressed="false">Current</button>
+          <button id="demo-change" type="button" aria-pressed="false">Change detection</button>
+          <button id="demo-visibility" type="button" aria-pressed="false">Cross visibility</button>
         </div>
-        
-      </div>  
+      </div>
+      <div class="demo-viewport" id="demo-viewport">
+        <div class="demo-start" id="demo-start">
+          <p>Prior map and current scan</p>
+          <button type="button" id="demo-load">Load point clouds</button>
+          <span>Sampled for visualization</span>
+        </div>
+        <canvas id="demo-canvas" aria-label="Interactive 3D point cloud. Drag to rotate, scroll to zoom, right-drag to pan." tabindex="0"></canvas>
+      </div>
+      <div class="demo-footer">
+        <div id="demo-timeline" class="demo-timeline" hidden>
+          <label for="demo-frame" id="demo-frame-label">Frame 000000 · 1 / 100</label>
+          <input id="demo-frame" type="range" min="0" max="99" step="1" value="0" aria-label="Scan frame">
+        </div>
+        <p id="demo-status" role="status" aria-live="polite">Load Const-1F to inspect the point clouds and predictions.</p>
+        <div class="demo-display-controls">
+          <label for="demo-size">Point size</label><input id="demo-size" type="range" min="1" max="4" step="0.25" value="1.75">
+          <button id="demo-reset" type="button">Reset view</button>
+        </div>
+      </div>
+    </div>
+    <p id="demo-legend" class="resource-note"><span style="color:#a9a9a9">●</span> Prior map &nbsp; <span style="color:#f4d03f">●</span> Current scan <span id="demo-change-legend" hidden>&nbsp; <span style="color:#ef5350">●</span> Negative change &nbsp; <span style="color:#2986ff">●</span> Positive change</span></p>
+    <p id="demo-confidence-legend" class="resource-note" hidden>Map &amp; scan cross visibility: <span style="color:#440154">●</span> Low (0) <span class="demo-confidence-scale"></span> <span style="color:#fde725">●</span> High (1) &nbsp; <span style="color:#686868">●</span> Outside frame input</p>
+    <p class="resource-note">Drag to rotate · Scroll or pinch to zoom · Right-drag to pan. Browse 100 scans sampled across the full sequence. The final map change result stays fixed; Cross visibility shows map and scan confidence for the selected frame.</p>
+    <noscript><p>The 3D viewer needs JavaScript and WebGL2. The paper videos remain available without it.</p></noscript>
+      </div>
     </div>
   </div>
 </section>
+
+
 
 
 <footer class="footer">
